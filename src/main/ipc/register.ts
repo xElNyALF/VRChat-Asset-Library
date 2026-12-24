@@ -2,7 +2,7 @@ import { registerBackupHandlers } from '../services/backup'
 import fs from 'node:fs'
 import path from 'node:path'
 import { randomUUID } from 'node:crypto'
-import { app, ipcMain, dialog, shell, nativeImage, type BrowserWindow } from 'electron'
+import { app, ipcMain, dialog, shell, nativeImage, BrowserWindow } from 'electron'
 import type { AssetInput, AssetCategory, AssetPreviewSelection, BaseInput, BoothImportInput, BoothCatalogSearchInput, DetectedRequirement, UnityPackageSaveCandidate } from '../../shared/types'
 import {
   createBase, deleteAsset, deleteBase, getAsset, getBase, getSetting, listAssets, listBases, listCategories, listDownloads, clearDownloadHistory, reorderAssets, reorderBases,
