@@ -1,0 +1,103 @@
+{
+  "name": "vrchat-asset-library",
+  "version": "0.1.45",
+  "private": true,
+  "description": "Biblioteca local de assets para bases de avatares de VRChat.",
+  "author": "Independent project",
+  "license": "UNLICENSED",
+  "type": "module",
+  "main": "./out/main/index.js",
+  "engines": {
+    "node": ">=22.16.0"
+  },
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "preview": "electron-vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "dist:win": "npm run check:enlace-release && npm run verify && electron-builder --win nsis portable",
+    "dist:portable": "npm run check:enlace-release && npm run verify && electron-builder --win portable",
+    "dist:dir": "npm run check:enlace-release && npm run build && electron-builder --dir",
+    "verify": "npm run typecheck && npm test && npm run build",
+    "setup:enlace-release": "node scripts/prepare-enlace-release.mjs",
+    "check:enlace-release": "node scripts/check-enlace-release.mjs",
+    "check:release-tag": "node scripts/check-release-tag.mjs",
+    "dist:release": "npm run check:enlace-release && npm run check:release-tag && npm run verify && electron-builder --win nsis --x64 --publish always"
+  },
+  "dependencies": {
+    "lucide-react": "^1.93.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sql.js": "^1.17.0",
+    "electron-updater": "6.8.12"
+  },
+  "devDependencies": {
+    "@electron-toolkit/tsconfig": "^1.0.1",
+    "@types/node": "^24.10.4",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "@types/sql.js": "^1.4.9",
+    "@vitejs/plugin-react": "^6.3.1",
+    "electron": "^45.8.1",
+    "electron-builder": "^26.18.0",
+    "electron-vite": "^6.0.0",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.4",
+    "vitest": "^4.1.0"
+  },
+  "build": {
+    "appId": "com.vrchatassetlibrary.desktop",
+    "productName": "VRChat Asset Library",
+    "artifactName": "VRChat-Asset-Library-${version}-${arch}.${ext}",
+    "directories": {
+      "output": "release",
+      "buildResources": "resources"
+    },
+    "files": [
+      "out/**/*",
+      "package.json"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "resources/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "VRChat Asset Library"
+    },
+    "portable": {
+      "artifactName": "VRChat-Asset-Library-${version}-Portable.${ext}"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "xElNyALF",
+        "repo": "VRChat-Asset-Library",
+        "releaseType": "release"
+      }
+    ]
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xElNyALF/VRChat-Asset-Library.git"
+  }
+}

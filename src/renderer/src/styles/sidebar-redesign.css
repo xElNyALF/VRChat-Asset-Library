@@ -1,0 +1,534 @@
+/* Update 47: barra lateral, jerarquía más clara y tarjetas más limpias */
+html:is([data-layout="sidebar"], [data-layout="rail"]) .app-shell.atlas-theme { --side: 224px; --line: var(--st-line); font-family: "Segoe UI Variable Text", "Segoe UI", sans-serif; }
+html:is([data-layout="sidebar"], [data-layout="rail"]) .app-shell.atlas-theme[data-theme] .titlebar.stitch-topbar {
+  position: fixed; inset: 0 auto 0 0; z-index: 20; width: var(--side); height: 100%; min-height: 0; margin: 0; padding: 16px 12px;
+  display: flex; flex-direction: column; flex-wrap: nowrap; align-items: stretch; justify-content: flex-start; gap: 14px;
+  border: 0; border-right: 1px solid var(--line); border-radius: 0; box-shadow: none; backdrop-filter: none; transform: none;
+  background: color-mix(in srgb, var(--st-bg-dim) 94%, var(--st-primary));
+}
+html:is([data-layout="sidebar"], [data-layout="rail"]) .app-shell[data-theme="light"].atlas-theme .titlebar.stitch-topbar { background: #f4f5fb; }
+html:is([data-layout="sidebar"], [data-layout="rail"]) .app-shell.atlas-theme .stitch-topbar .stitch-brand { min-width: 0; flex: 0 0 auto; }
+html:is([data-layout="sidebar"], [data-layout="rail"]) .app-shell.atlas-theme .stitch-topbar .stitch-global-search { flex: 0 0 38px; width: 100%; min-width: 0; border-radius: 10px; }
+html:is([data-layout="sidebar"], [data-layout="rail"]) .app-shell.atlas-theme .stitch-topbar .stitch-primary-nav { order: 0; flex: 1 1 auto; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 4px; overflow-y: auto; }
+html:is([data-layout="sidebar"], [data-layout="rail"]) .app-shell.atlas-theme .stitch-primary-nav > button { flex: 0 0 40px; display: flex; align-items: center; justify-content: flex-start; gap: 12px; padding: 0 12px; border-radius: 10px; font-size: 13px; font-weight: 600; box-shadow: none; }
+html:is([data-layout="sidebar"], [data-layout="rail"]) .app-shell.atlas-theme .stitch-primary-nav > button svg { display: block; width: 17px; height: 17px; flex: none; }
+html:is([data-layout="sidebar"], [data-layout="rail"]) .app-shell.atlas-theme .stitch-primary-nav > button span { font-size: 13px; }
+html:is([data-layout="sidebar"], [data-layout="rail"]) .app-shell.atlas-theme .stitch-primary-nav > button > b { margin-left: auto; }
+html:is([data-layout="sidebar"], [data-layout="rail"]) .app-shell.atlas-theme .stitch-topbar .stitch-top-actions { display: flex; align-items: center; gap: 8px; margin: 0; padding-top: 12px; border-top: 1px solid var(--line); }
+html:is([data-layout="sidebar"], [data-layout="rail"]) .app-shell.atlas-theme .stitch-window-controls { position: fixed; top: 0; right: 0; height: 34px; z-index: 21; -webkit-app-region: no-drag; }
+html:is([data-layout="sidebar"], [data-layout="rail"]) .app-shell.atlas-theme .stitch-workspace { margin: 0 0 0 var(--side); padding-top: 34px; width: calc(100% - var(--side)); box-sizing: border-box; }
+html:is([data-layout="sidebar"], [data-layout="rail"]) .app-shell.atlas-theme .stitch-workspace::before { content: ""; position: fixed; top: 0; left: var(--side); right: 150px; height: 34px; -webkit-app-region: drag; }
+
+/* Clásico mejorado: misma barra superior, más legible */
+html[data-layout="classic"] .app-shell.atlas-theme .titlebar.stitch-topbar { border: 1px solid var(--st-line); box-shadow: 0 8px 24px rgba(0,0,0,.18); }
+html[data-layout="classic"] .app-shell.atlas-theme .stitch-primary-nav > button { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 0 13px; font-size: 12.5px; font-weight: 600; }
+html[data-layout="classic"] .app-shell.atlas-theme .stitch-primary-nav > button svg { display: block; }
+html[data-layout="classic"] .app-shell.atlas-theme .stitch-primary-nav > button span { font-size: 12.5px; }
+@media (max-width: 1300px) { html[data-layout="classic"] .app-shell.atlas-theme .stitch-primary-nav > button { padding: 0 8px; } html[data-layout="classic"] .app-shell.atlas-theme .stitch-primary-nav > button svg { display: none; } }
+.app-shell.atlas-theme .main-header h1, .app-shell.atlas-theme .stitch-home-welcome h1 { font-size: 28px; letter-spacing: -.02em; line-height: 1.15; }
+.app-shell.atlas-theme .eyebrow { display: none; }
+.app-shell.atlas-theme .asset-card { border-radius: 14px; border: 1px solid var(--line); background: var(--st-surface); box-shadow: none; overflow: hidden; transition: border-color .15s; }
+.app-shell.atlas-theme .asset-card:hover, .app-shell.atlas-theme .asset-card.selected { border-color: var(--st-primary); }
+.app-shell.atlas-theme .asset-card-body { padding: 12px; }
+.app-shell.atlas-theme .asset-card-title { font-size: 14px; font-weight: 650; }
+.app-shell.atlas-theme .asset-card-creator { font-size: 12px; color: var(--st-muted); }
+.app-shell.atlas-theme :is(.primary-button, .secondary-button, .ghost-button) { min-height: 36px; border-radius: 10px; font-weight: 600; }
+.app-shell.atlas-theme .modal-card { border-radius: 16px; max-height: calc(100vh - 48px); overflow-y: auto; }
+.app-shell.atlas-theme :is(button, input, select, textarea):focus-visible { outline: 2px solid var(--st-cyan); outline-offset: 2px; }
+@media (max-width: 1150px) {
+  html:is([data-layout="sidebar"], [data-layout="rail"]) .app-shell.atlas-theme { --side: 196px; }
+  html:is([data-layout="sidebar"], [data-layout="rail"]) .app-shell.atlas-theme .brand-mini-name { display: none; }
+}
+
+/* Update 49: sin encabezados grandes; solo quedan sus botones */
+.app-shell.atlas-theme .main-header > div:first-child,
+.app-shell.atlas-theme .stitch-home-welcome > div { display: none !important; }
+.app-shell.atlas-theme :is(.main-header, .stitch-home-welcome) { display: flex; justify-content: flex-end; align-items: center; min-height: 0; margin-top: 0; margin-bottom: 8px; padding-top: 10px; padding-bottom: 0; }
+
+/* Página actual siempre resaltada en la barra, igual en todas */
+.app-shell.atlas-theme .stitch-primary-nav > button.active {
+  color: var(--st-primary-ink) !important; background: var(--st-primary) !important; opacity: 1 !important;
+  border-radius: 999px; box-shadow: 0 0 0 2px color-mix(in srgb, var(--st-primary) 45%, transparent), 0 4px 16px color-mix(in srgb, var(--st-primary) 45%, transparent) !important;
+}
+.app-shell.atlas-theme .stitch-primary-nav > button.active :is(span, svg) { color: inherit !important; }
+
+/* Update 50: sin fila de botones en BOOTH ni en Inicio */
+.app-shell.atlas-theme :is(.booth-explorer-header, .stitch-home-welcome) { display: none !important; }
+
+/* Riel compacto: solo iconos, buscador arriba */
+html[data-layout="rail"] .app-shell.atlas-theme[data-theme] { --side: 68px; }
+html[data-layout="rail"] .app-shell.atlas-theme[data-theme] .titlebar.stitch-topbar { padding: 12px 10px; }
+html[data-layout="rail"] .app-shell.atlas-theme[data-theme] :is(.brand-mini-name, .stitch-primary-nav > button span, .stitch-top-actions .stitch-utility-pill span) { display: none; }
+html[data-layout="rail"] .app-shell.atlas-theme[data-theme] .stitch-brand { justify-content: center; }
+html[data-layout="rail"] .app-shell.atlas-theme[data-theme] .stitch-primary-nav > button { justify-content: center; padding: 0; flex-basis: 46px; border-radius: 14px; position: relative; }
+html[data-layout="rail"] .app-shell.atlas-theme[data-theme] .stitch-primary-nav > button > b { position: absolute; top: 2px; right: 0; margin: 0; }
+html[data-layout="rail"] .app-shell.atlas-theme[data-theme] .stitch-top-actions { flex-direction: column; }
+html[data-layout="rail"] .app-shell.atlas-theme[data-theme] .stitch-global-search { position: fixed; top: 6px; left: calc(var(--side) + 16px); width: 320px; height: 32px; z-index: 22; -webkit-app-region: no-drag; }
+html[data-layout="rail"] .app-shell.atlas-theme[data-theme] .stitch-workspace { padding-top: 44px; }
+html[data-layout="rail"] .app-shell.atlas-theme[data-theme] .stitch-workspace::before { left: calc(var(--side) + 350px); }
+
+/* Dock inferior: una sola fila, iconos consistentes y espacio equilibrado. */
+html[data-layout="dock"] .app-shell.atlas-theme[data-theme] .titlebar.stitch-topbar {
+  position: fixed;
+  inset: auto 0 max(18px, env(safe-area-inset-bottom)) 0;
+  z-index: 30;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  min-height: 66px;
+  height: 66px;
+  margin: 0 auto;
+  padding: 8px 10px;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  overflow-x: auto;
+  overflow-y: visible;
+  border: 1px solid var(--st-line-strong);
+  border-radius: 19px;
+  /* Keep the dock opaque: backdrop-filter creates a containing block for
+     fixed descendants, which pulls the global search and window controls
+     into the bottom dock instead of leaving them at the top of the window. */
+  background: color-mix(in srgb, var(--st-bg-dim) 97%, #252832);
+  box-shadow: 0 14px 34px rgba(0,0,0,.34), inset 0 1px rgba(255,255,255,.06);
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  transform: none;
+  scrollbar-width: none;
+}
+html[data-layout="dock"] .app-shell.atlas-theme[data-theme] .titlebar.stitch-topbar::-webkit-scrollbar { display: none; }
+html[data-layout="dock"] .app-shell.atlas-theme[data-theme][data-theme="light"] .titlebar.stitch-topbar {
+  background: rgba(250,250,253,.98);
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+html[data-layout="dock"] .app-shell.atlas-theme[data-theme] .brand-mini-name,
+html[data-layout="dock"] .app-shell.atlas-theme[data-theme] .stitch-primary-nav > button span { display: none; }
+html[data-layout="dock"] .app-shell.atlas-theme[data-theme] .stitch-brand {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  margin: 0 3px 0 0;
+  padding: 0 10px 0 2px;
+  border-right: 1px solid var(--st-line);
+}
+html[data-layout="dock"] .app-shell.atlas-theme[data-theme] .stitch-brand .brand-mark {
+  box-sizing: border-box;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(190,166,255,.32);
+  border-radius: 13px;
+  overflow: hidden;
+  background: #17131f;
+  box-shadow: 0 3px 10px rgba(0,0,0,.2);
+}
+html[data-layout="dock"] .app-shell.atlas-theme[data-theme] .stitch-brand .brand-mark img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+html[data-layout="dock"] .app-shell.atlas-theme[data-theme] .stitch-primary-nav {
+  order: 0;
+  flex: 0 1 auto;
+  min-width: 0;
+  gap: 4px;
+  overflow: visible;
+}
+html[data-layout="dock"] .app-shell.atlas-theme[data-theme] .stitch-primary-nav > button {
+  position: relative;
+  box-sizing: border-box;
+  flex: 0 0 44px;
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid transparent;
+  border-radius: 13px;
+  color: var(--st-muted);
+  background: transparent;
+  transition: color .14s ease, background .14s ease, border-color .14s ease, transform .14s ease;
+}
+html[data-layout="dock"] .app-shell.atlas-theme[data-theme] .stitch-primary-nav > button svg {
+  display: block;
+  width: 19px;
+  height: 19px;
+  stroke-width: 1.9;
+}
+html[data-layout="dock"] .app-shell.atlas-theme[data-theme] .stitch-primary-nav > button:hover {
+  color: var(--st-text);
+  background: var(--st-surface-2);
+  transform: translateY(-2px);
+}
+html[data-layout="dock"] .app-shell.atlas-theme[data-theme] .stitch-primary-nav > button.active {
+  color: var(--st-primary-ink) !important;
+  background: var(--st-primary) !important;
+  border-color: color-mix(in srgb, var(--st-primary) 72%, white 10%);
+  border-radius: 13px;
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--st-primary) 24%, transparent) !important;
+}
+html[data-layout="dock"] .app-shell.atlas-theme[data-theme] .stitch-primary-nav > button > b {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border: 2px solid var(--st-bg-dim);
+  font-size: 9px;
+}
+html[data-layout="dock"] .app-shell.atlas-theme[data-theme] .stitch-primary-nav > button .nav-live-dot {
+  position: absolute;
+  right: 5px;
+  top: 5px;
+}
+html[data-layout="dock"] .app-shell.atlas-theme[data-theme] .stitch-top-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 4px;
+  margin: 0 0 0 3px;
+  padding-left: 8px;
+  border-left: 1px solid var(--st-line);
+}
+html[data-layout="dock"] .app-shell.atlas-theme[data-theme] .stitch-top-actions .stitch-settings-btn {
+  box-sizing: border-box;
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 13px;
+}
+html[data-layout="dock"] .app-shell.atlas-theme[data-theme] .stitch-window-controls {
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 34px;
+  z-index: 31;
+  -webkit-app-region: no-drag;
+}
+html[data-layout="dock"] .app-shell.atlas-theme[data-theme] .stitch-global-search {
+  position: fixed;
+  top: 7px;
+  left: 16px;
+  width: min(320px, calc(100vw - 180px));
+  height: 32px;
+  z-index: 32;
+  -webkit-app-region: no-drag;
+}
+html[data-layout="dock"] .app-shell.atlas-theme[data-theme] .stitch-workspace {
+  box-sizing: border-box;
+  padding: 48px 0 100px;
+}
+html[data-layout="dock"] .app-shell.atlas-theme[data-theme] .stitch-workspace::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 350px;
+  right: 150px;
+  height: 34px;
+  -webkit-app-region: drag;
+}
+html:is([data-layout="rail"], [data-layout="dock"]) .app-shell.atlas-theme .stitch-primary-nav > button.active { border-radius: 13px; }
+@media (max-width: 640px) {
+  html[data-layout="dock"] .app-shell.atlas-theme[data-theme] .titlebar.stitch-topbar {
+    max-width: calc(100vw - 16px);
+    min-height: 60px;
+    height: 60px;
+    padding-inline: 6px;
+    gap: 4px;
+  }
+  html[data-layout="dock"] .app-shell.atlas-theme[data-theme] .stitch-brand .brand-mark { width: 36px; height: 36px; }
+  html[data-layout="dock"] .app-shell.atlas-theme[data-theme] .stitch-primary-nav { gap: 2px; }
+  html[data-layout="dock"] .app-shell.atlas-theme[data-theme] .stitch-primary-nav > button { flex-basis: 39px; width: 39px; min-width: 39px; height: 40px; min-height: 40px; }
+  html[data-layout="dock"] .app-shell.atlas-theme[data-theme] .stitch-top-actions .stitch-settings-btn { width: 39px; min-width: 39px; height: 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-layout="dock"] .app-shell.atlas-theme[data-theme] .stitch-primary-nav > button { transition: none; }
+}
+
+/* Update 52: F5 sin botón y tarjetas propias por diseño */
+.app-shell.atlas-theme .stitch-utility-pill { display: none !important; }
+html[data-layout="rail"] .app-shell.atlas-theme[data-theme] :is(.asset-grid, .booth-product-grid) { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
+html[data-layout="dock"] .app-shell.atlas-theme[data-theme] :is(.asset-grid, .booth-product-grid) { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px; }
+html[data-layout="consola"] .app-shell.atlas-theme[data-theme] :is(.asset-grid, .booth-product-grid) { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 22px; }
+html[data-layout="galeria"] .app-shell.atlas-theme[data-theme] :is(.asset-grid, .booth-product-grid) { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 32px; }
+html[data-layout="neon"] .app-shell.atlas-theme[data-theme] :is(.asset-grid, .booth-product-grid) { grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 12px; }
+
+/* Consola: pestañas grandes y portadas protagonistas */
+html[data-layout="consola"] .app-shell.atlas-theme[data-theme] .titlebar.stitch-topbar { background: transparent; border: 0; box-shadow: none; backdrop-filter: none; }
+html[data-layout="consola"] .app-shell.atlas-theme[data-theme] .stitch-primary-nav > button { font-size: 16px; font-weight: 300; padding: 0 14px; }
+html[data-layout="consola"] .app-shell.atlas-theme[data-theme] .stitch-primary-nav > button span { font-size: 16px; }
+html[data-layout="consola"] .app-shell.atlas-theme[data-theme] .stitch-primary-nav > button.active { background: transparent !important; color: var(--st-text) !important; font-weight: 700; border-radius: 0; box-shadow: inset 0 -3px 0 var(--st-cyan) !important; }
+html[data-layout="consola"] .app-shell.atlas-theme[data-theme] .asset-card { border-radius: 4px; border: 2px solid transparent; transition: transform .15s; }
+html[data-layout="consola"] .app-shell.atlas-theme[data-theme] .asset-card:is(:hover, :focus-within) { transform: scale(1.05); border-color: var(--st-text); z-index: 2; }
+
+/* Galería: sin cajas, mucho aire, el arte manda */
+html[data-layout="galeria"] .app-shell.atlas-theme[data-theme] .titlebar.stitch-topbar { background: transparent; border: 0; border-bottom: 1px solid var(--st-line); border-radius: 0; box-shadow: none; width: 100%; margin: 0; }
+html[data-layout="galeria"] .app-shell.atlas-theme[data-theme] .stitch-primary-nav > button.active { background: transparent !important; color: var(--st-primary) !important; border-radius: 0; box-shadow: inset 0 -2px 0 var(--st-primary) !important; }
+html[data-layout="galeria"] .app-shell.atlas-theme[data-theme] .app-theme-background, html[data-layout="galeria"] .app-shell.atlas-theme[data-theme] .app-theme-background-shade { display: none; }
+html[data-layout="galeria"] .app-shell.atlas-theme[data-theme] .asset-card { background: transparent; border: 0; border-radius: 0; }
+html[data-layout="galeria"] .app-shell.atlas-theme[data-theme] .asset-card-image { border-radius: 18px; }
+html[data-layout="galeria"] .app-shell.atlas-theme[data-theme] .asset-card-body { padding: 12px 2px; text-align: center; }
+html[data-layout="galeria"] .app-shell.atlas-theme[data-theme] .asset-card:hover .asset-card-image { box-shadow: 0 16px 32px rgba(0,0,0,.4); }
+
+/* Explorador: catálogo en lista con miniatura de vista previa integrada. */
+html[data-layout="explorador"] .app-shell.atlas-theme .stitch-primary-nav > button.active { border-radius: 10px; box-shadow: inset 3px 0 0 var(--st-primary) !important; }
+html[data-layout="explorador"] .app-shell.atlas-theme .assets-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 7px; }
+html[data-layout="explorador"] .app-shell.atlas-theme .asset-card { min-height: 92px; display: flex; align-items: stretch; border-radius: 12px; background: var(--st-surface); }
+html[data-layout="explorador"] .app-shell.atlas-theme .asset-card-main { display: grid; grid-template-columns: 112px minmax(0, 1fr); align-items: center; gap: 14px; width: 100%; min-width: 0; padding: 8px 46px 8px 8px; text-align: left; }
+html[data-layout="explorador"] .app-shell.atlas-theme .asset-card-image { width: 96px; height: 76px; aspect-ratio: auto; border-radius: 8px; }
+html[data-layout="explorador"] .app-shell.atlas-theme .asset-card-body { min-width: 0; padding: 4px 0; }
+html[data-layout="explorador"] .app-shell.atlas-theme .asset-card-title { font-size: 14px; }
+html[data-layout="explorador"] .app-shell.atlas-theme .asset-card-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+html[data-layout="explorador"] .app-shell.atlas-theme .asset-favorite { top: 50%; right: 12px; transform: translateY(-50%); }
+html[data-layout="explorador"] .app-shell.atlas-theme .card-actions-button { top: 8px; right: 8px; }
+html[data-layout="explorador"] .app-shell.atlas-theme .booth-product-grid { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+html[data-layout="explorador"] .app-shell.atlas-theme .booth-product-card { display: grid; grid-template-columns: 132px minmax(0, 1fr); align-items: center; gap: 14px; padding: 8px; border-radius: 12px; }
+html[data-layout="explorador"] .app-shell.atlas-theme .booth-product-image-button { width: 124px; height: 92px; border-radius: 8px; overflow: hidden; }
+html[data-layout="explorador"] .app-shell.atlas-theme .booth-product-info { min-width: 0; }
+@media (max-width: 620px) {
+  html[data-layout="explorador"] .app-shell.atlas-theme .asset-card-main { grid-template-columns: 84px minmax(0, 1fr); gap: 10px; }
+  html[data-layout="explorador"] .app-shell.atlas-theme .asset-card-image { width: 76px; height: 68px; }
+  html[data-layout="explorador"] .app-shell.atlas-theme .booth-product-card { grid-template-columns: 96px minmax(0, 1fr); gap: 10px; }
+  html[data-layout="explorador"] .app-shell.atlas-theme .booth-product-image-button { width: 88px; height: 76px; }
+}
+
+/* Studio: diseño propio, limpio y editorial, con navegación discreta. */
+html[data-layout="studio"] .app-shell.atlas-theme .titlebar.stitch-topbar { border: 0; border-bottom: 1px solid var(--st-line); border-radius: 0; box-shadow: none; background: color-mix(in srgb, var(--st-bg-dim) 88%, transparent); }
+html[data-layout="studio"] .app-shell.atlas-theme .stitch-primary-nav { gap: 4px; }
+html[data-layout="studio"] .app-shell.atlas-theme .stitch-primary-nav > button { min-height: 34px; padding: 0 11px; border-radius: 8px; background: transparent; box-shadow: none; }
+html[data-layout="studio"] .app-shell.atlas-theme .stitch-primary-nav > button.active { color: var(--st-primary) !important; background: color-mix(in srgb, var(--st-primary) 10%, transparent) !important; box-shadow: inset 0 -2px 0 var(--st-primary) !important; border-radius: 8px 8px 4px 4px; }
+html[data-layout="studio"] .app-shell.atlas-theme .stitch-workspace { max-width: 1680px; margin-inline: auto; }
+html[data-layout="studio"] .app-shell.atlas-theme .asset-card { border: 1px solid transparent; background: color-mix(in srgb, var(--st-surface) 82%, transparent); border-radius: 16px; }
+html[data-layout="studio"] .app-shell.atlas-theme .asset-card:hover { border-color: var(--st-line-strong); transform: translateY(-2px); }
+html[data-layout="studio"] .app-shell.atlas-theme .asset-card-image { border-radius: 12px; }
+html[data-layout="studio"] .app-shell.atlas-theme .booth-product-card { border-radius: 16px; overflow: hidden; }
+html[data-layout="studio"] .app-shell.atlas-theme :is(.primary-button, .secondary-button, .ghost-button, input, select) { border-radius: 9px; }
+@media (prefers-reduced-motion: reduce) { html[data-layout="studio"] .app-shell.atlas-theme .asset-card { transition: none; } }
+@media (prefers-reduced-motion: reduce) { html[data-layout="consola"] .app-shell.atlas-theme[data-theme] .asset-card { transition: none; } }
+
+/* Update 53: icono de filtro de edad y pantallas rediseñadas */
+
+/* Inicio: primero lo tuyo */
+.app-shell.atlas-theme .stitch-home-page { display: flex; flex-direction: column; gap: 22px; }
+.app-shell.atlas-theme .stitch-home-activity-layout { order: -1; }
+/* Favoritos: pósteres grandes */
+.app-shell.atlas-theme .main-pane[data-screen="favorites"] .assets-grid { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; }
+/* Descargas: cabecera baja y tarjetas en columnas */
+.app-shell.atlas-theme .main-pane .downloads-page-hero { padding: 12px 16px; min-height: 0; }
+.app-shell.atlas-theme .main-pane .downloads-page-title p { display: none; }
+/* Ajustes: dos columnas */
+@media (min-width: 1200px) {
+  .app-shell.atlas-theme .main-pane .settings-page { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+  .app-shell.atlas-theme .main-pane .settings-page > :first-child { grid-column: 1 / -1; }
+}
+/* Assets: filtro de avatar en una fila delgada */
+.app-shell.atlas-theme .main-pane .avatar-assets-scope { padding: 8px 12px; min-height: 0; margin-bottom: 8px; }
+.app-shell.atlas-theme .main-pane .avatar-assets-scope :is(p, small) { display: none; }
+.app-shell.atlas-theme .avatar-assets-cover { width: 36px; height: 36px; }
+.app-shell.atlas-theme :is(.avatar-assets-eyebrow, .avatar-assets-scope label > span) { display: none; }
+
+/* Update 54: Descargas en una sola columna y sin título grande */
+.app-shell.atlas-theme .main-pane .downloads-page-title { display: none; }
+.app-shell.atlas-theme .main-pane .downloads-page-hero { display: flex; justify-content: flex-end; padding: 0; border: 0; background: transparent; box-shadow: none; backdrop-filter: none; }
+
+
+/* Update 56: ficha tipo escaparate */
+.app-shell.atlas-theme .resource-detail-editorial .resource-detail-hero-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(320px, 1fr); gap: 32px; align-items: start; }
+.app-shell.atlas-theme .resource-detail-editorial .resource-gallery-panel { padding: 0; border: 0; background: transparent; box-shadow: none; min-width: 0; }
+.app-shell.atlas-theme .resource-detail-editorial .resource-summary-panel { display: flex; flex-direction: column; gap: 18px; padding: 0; border: 0; background: transparent; box-shadow: none; backdrop-filter: none; }
+.app-shell.atlas-theme .resource-detail-editorial .resource-summary-heading h1 { margin: 0 0 12px; font-size: 32px; line-height: 1.15; letter-spacing: -.02em; overflow-wrap: anywhere; }
+.app-shell.atlas-theme .resource-detail-editorial .resource-summary-action { order: 0; padding: 16px; border-radius: 16px; background: var(--st-surface-2); }
+.app-shell.atlas-theme .resource-detail-editorial .resource-summary-heading + * { margin-top: 0; }
+.app-shell.atlas-theme .resource-detail-editorial .resource-primary-action { width: 100%; min-height: 48px; justify-content: center; font-size: 15px; }
+.app-shell.atlas-theme .resource-detail-editorial .resource-stat-grid { display: flex; flex-direction: column; gap: 0; }
+.app-shell.atlas-theme .resource-detail-editorial .resource-stat-grid > div { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border: 0; border-bottom: 1px solid var(--st-line); border-radius: 0; background: transparent; }
+.app-shell.atlas-theme .resource-detail-editorial .resource-summary-action { order: 1; }
+.app-shell.atlas-theme .resource-detail-editorial .resource-summary-heading { order: 0; }
+.app-shell.atlas-theme .resource-detail-editorial .resource-summary-kickers { order: -1; }
+.app-shell.atlas-theme .resource-detail-editorial :is(.resource-stat-grid, .resource-summary-requirements) { order: 2; }
+.app-shell.atlas-theme .resource-detail-editorial .resource-detail-lower-grid { margin-top: 28px; }
+@media (max-width: 1000px) { .app-shell.atlas-theme .resource-detail-editorial .resource-detail-hero-grid { grid-template-columns: minmax(0, 1fr); } }
+.app-shell.atlas-theme .resource-detail-editorial .resource-stat-grid > div { flex-direction: row; text-align: left; }
+.app-shell.atlas-theme .resource-detail-editorial .resource-stat-grid :is(span, strong) { margin: 0; font-size: 13px; }
+.app-shell.atlas-theme .resource-detail-editorial .resource-primary-action { display: flex; align-items: center; gap: 8px; border: 0; border-radius: 12px; background: var(--st-primary); color: var(--st-primary-ink); font-weight: 700; }
+.app-shell.atlas-theme .resource-detail-editorial .resource-primary-action:disabled { opacity: .55; }
+.app-shell.atlas-theme .resource-detail-editorial .gallery-main { border-radius: 18px; max-height: 70vh; }
+.app-shell.atlas-theme .resource-detail-editorial .gallery-main-image { object-fit: contain; }
+
+/* Update 57: ficha compacta, todo en tarjetas */
+.app-shell.atlas-theme .main-pane.detail-mode { border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+.app-shell.atlas-theme .resource-detail-editorial { max-width: 1280px; margin: 0 auto; }
+.app-shell.atlas-theme .resource-detail-editorial .resource-detail-hero-grid { grid-template-columns: minmax(0, 1fr) minmax(360px, 1fr); gap: 16px; }
+.app-shell.atlas-theme .resource-detail-editorial .resource-gallery-panel { position: sticky; top: 8px; align-self: start; }
+.app-shell.atlas-theme .resource-detail-editorial .resource-summary-panel { gap: 12px; padding: 18px; border: 1px solid var(--st-line); border-radius: 18px; background: var(--st-surface); }
+.app-shell.atlas-theme .resource-detail-editorial .resource-summary-heading h1 { font-size: 26px; margin-bottom: 8px; }
+.app-shell.atlas-theme .resource-detail-editorial .resource-summary-action { padding: 0; background: transparent; }
+.app-shell.atlas-theme .resource-detail-editorial .resource-stat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.app-shell.atlas-theme .resource-detail-editorial .resource-stat-grid > div { flex-direction: column; align-items: flex-start; gap: 4px; padding: 10px 12px; border: 1px solid var(--st-line); border-radius: 12px; }
+.app-shell.atlas-theme .resource-detail-editorial .resource-stat-grid > div:first-child { grid-column: 1 / -1; }
+.app-shell.atlas-theme .resource-detail-editorial .resource-detail-lower-grid { grid-template-columns: minmax(0, 1fr) minmax(360px, 1fr); gap: 16px; margin-top: 16px; }
+@media (max-width: 1000px) {
+  .app-shell.atlas-theme .resource-detail-editorial :is(.resource-detail-hero-grid, .resource-detail-lower-grid) { grid-template-columns: minmax(0, 1fr); }
+  .app-shell.atlas-theme .resource-detail-editorial .resource-gallery-panel { position: static; }
+}
+.app-shell.atlas-theme .resource-detail-editorial .resource-stat-grid > div:last-child { grid-column: 1 / -1; }
+.app-shell.atlas-theme .resource-detail-editorial .resource-summary-action { border: 0; box-shadow: none; }
+
+
+/* Update 58: refinamientos responsivos para Explorador y Studio */
+html[data-layout="explorador"] .app-shell.atlas-theme .asset-card-main:focus-visible { outline-offset: -3px; border-radius: 10px; }
+html[data-layout="explorador"] .app-shell.atlas-theme .asset-card-image img { object-fit: cover; }
+html[data-layout="studio"] .app-shell.atlas-theme .main-pane { max-width: 100%; }
+html[data-layout="studio"] .app-shell.atlas-theme .main-pane[data-screen="settings"] .settings-page { gap: 18px; }
+
+
+/* UPDATE 59 — diseños estructurales, no solo variaciones de skin */
+/* EXPLORADOR: navegador de archivos con lista y panel inspector persistente. */
+html[data-layout="explorador"] .app-shell.atlas-theme .asset-browser-workbench {
+  display: grid; grid-template-columns: minmax(300px, .82fr) minmax(360px, 1.18fr); gap: 18px; align-items: start;
+}
+html[data-layout="explorador"] .app-shell.atlas-theme .assets-grid {
+  display: flex; flex-direction: column; gap: 6px; min-width: 0; max-height: calc(100vh - 270px); overflow: auto; padding: 2px 6px 2px 2px;
+}
+html[data-layout="explorador"] .app-shell.atlas-theme .asset-card {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; min-height: 78px; border: 1px solid transparent; border-radius: 9px; background: transparent; box-shadow: none; overflow: hidden;
+}
+html[data-layout="explorador"] .app-shell.atlas-theme .asset-card.selected { background: color-mix(in srgb, var(--st-primary) 11%, var(--st-surface)); border-color: color-mix(in srgb, var(--st-primary) 38%, var(--st-line)); }
+html[data-layout="explorador"] .app-shell.atlas-theme .asset-card-main { display: grid; grid-template-columns: 76px minmax(0,1fr); align-items: center; gap: 12px; padding: 7px; }
+html[data-layout="explorador"] .app-shell.atlas-theme .asset-card-image { width: 76px; height: 62px; aspect-ratio: auto; border-radius: 6px; }
+html[data-layout="explorador"] .app-shell.atlas-theme .asset-card-body { min-width: 0; padding: 0; }
+html[data-layout="explorador"] .app-shell.atlas-theme .asset-card-title { font-size: 13px; font-weight: 650; }
+html[data-layout="explorador"] .app-shell.atlas-theme .asset-card-creator { font-size: 11px; }
+html[data-layout="explorador"] .app-shell.atlas-theme .asset-card-meta { display: flex; gap: 5px; margin-top: 5px; }
+html[data-layout="explorador"] .app-shell.atlas-theme .asset-base-badges { display: none; }
+html[data-layout="explorador"] .app-shell.atlas-theme .asset-favorite { top: 50%; right: 8px; transform: translateY(-50%); }
+html[data-layout="explorador"] .app-shell.atlas-theme .card-actions-button { top: 4px; right: 4px; }
+html[data-layout="explorador"] .app-shell.atlas-theme .asset-explorer-preview {
+  position: sticky; top: 10px; min-height: 470px; overflow: hidden; border: 1px solid var(--st-line); border-radius: 14px; background: var(--st-surface); display: flex; flex-direction: column;
+}
+html[data-layout="explorador"] .app-shell.atlas-theme .asset-explorer-preview-image { height: min(48vh, 420px); min-height: 260px; display: grid; place-items: center; overflow: hidden; background: var(--st-bg-dim); }
+html[data-layout="explorador"] .app-shell.atlas-theme .asset-explorer-preview-image img { width: 100%; height: 100%; object-fit: contain; }
+html[data-layout="explorador"] .app-shell.atlas-theme .asset-explorer-preview-copy { padding: 20px; }
+html[data-layout="explorador"] .app-shell.atlas-theme .asset-explorer-preview-copy h2 { margin: 7px 0 4px; font-size: 23px; letter-spacing: -.025em; }
+html[data-layout="explorador"] .app-shell.atlas-theme .asset-explorer-preview-copy p { margin: 0; color: var(--st-muted); }
+html[data-layout="explorador"] .app-shell.atlas-theme .asset-explorer-preview-meta { display: flex; flex-wrap: wrap; gap: 8px 16px; padding: 14px 0; margin-top: 12px; border-top: 1px solid var(--st-line); color: var(--st-muted); font-size: 12px; }
+html[data-layout="explorador"] .app-shell.atlas-theme .asset-explorer-preview-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+html[data-layout="explorador"] .app-shell.atlas-theme .asset-explorer-preview-empty { min-height: 470px; display: grid; place-content: center; justify-items: center; gap: 10px; color: var(--st-muted); text-align: center; padding: 24px; }
+html[data-layout="explorador"] .app-shell.atlas-theme .asset-explorer-preview-empty strong { color: var(--st-text); }
+html[data-layout="explorador"] .app-shell.atlas-theme .booth-explorer-workbench { display: grid; grid-template-columns: minmax(280px, .82fr) minmax(350px, 1.18fr); gap: 18px; align-items: start; }
+html[data-layout="explorador"] .app-shell.atlas-theme .booth-product-grid { display: flex; flex-direction: column; gap: 7px; max-height: calc(100vh - 330px); overflow: auto; padding: 2px 6px 2px 2px; }
+html[data-layout="explorador"] .app-shell.atlas-theme .booth-product-card { display: grid; grid-template-columns: 92px minmax(0,1fr); gap: 10px; padding: 7px; border: 1px solid transparent; border-radius: 9px; background: transparent; }
+html[data-layout="explorador"] .app-shell.atlas-theme .booth-product-card.is-previewed { border-color: color-mix(in srgb, var(--st-primary) 38%, var(--st-line)); background: color-mix(in srgb, var(--st-primary) 10%, var(--st-surface)); }
+html[data-layout="explorador"] .app-shell.atlas-theme .booth-product-image-button { width: 88px; height: 72px; border-radius: 6px; }
+html[data-layout="explorador"] .app-shell.atlas-theme .booth-explorer-preview { position: sticky; top: 10px; min-height: 470px; overflow: hidden; border: 1px solid var(--st-line); border-radius: 14px; background: var(--st-surface); }
+html[data-layout="explorador"] .app-shell.atlas-theme .booth-explorer-preview-cover { height: min(48vh, 420px); min-height: 260px; display: grid; place-items: center; background: var(--st-bg-dim); overflow: hidden; }
+html[data-layout="explorador"] .app-shell.atlas-theme .booth-explorer-preview-cover img { width: 100%; height: 100%; object-fit: contain; }
+html[data-layout="explorador"] .app-shell.atlas-theme .booth-explorer-preview-copy { padding: 20px; }
+html[data-layout="explorador"] .app-shell.atlas-theme .booth-explorer-preview-copy h3 { font-size: 22px; line-height: 1.2; margin: 8px 0; }
+html[data-layout="explorador"] .app-shell.atlas-theme .booth-explorer-preview-copy p { color: var(--st-muted); margin: 0 0 14px; }
+html[data-layout="explorador"] .app-shell.atlas-theme .booth-explorer-preview-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+html[data-layout="explorador"] .app-shell.atlas-theme .booth-explorer-preview-empty { min-height: 470px; display: grid; align-content: center; justify-items: center; gap: 10px; padding: 24px; color: var(--st-muted); text-align: center; }
+html[data-layout="explorador"] .app-shell.atlas-theme .booth-explorer-preview-empty strong { color: var(--st-text); }
+html[data-layout="explorador"] .app-shell.atlas-theme .booth-product-detail-backdrop { display: none !important; }
+@media (max-width: 980px) {
+  html[data-layout="explorador"] .app-shell.atlas-theme :is(.asset-browser-workbench, .booth-explorer-workbench) { grid-template-columns: minmax(0,1fr); }
+  html[data-layout="explorador"] .app-shell.atlas-theme :is(.asset-explorer-preview, .booth-explorer-preview) { position: static; min-height: 0; }
+  html[data-layout="explorador"] .app-shell.atlas-theme :is(.assets-grid, .booth-product-grid) { max-height: 48vh; }
+}
+
+/* STUDIO: mesa editorial para curar colecciones; mosaico asimétrico y cabecera en dos niveles. */
+html[data-layout="studio"] .app-shell.atlas-theme .titlebar.stitch-topbar {
+  display: grid; grid-template-columns: auto minmax(220px, 1fr) auto; grid-template-rows: 46px 42px; align-items: center; gap: 0 24px; min-height: 88px; padding: 8px 28px 0; border: 0; border-bottom: 1px solid var(--st-line); border-radius: 0; background: var(--st-bg-dim); box-shadow: none;
+}
+html[data-layout="studio"] .app-shell.atlas-theme .stitch-brand { grid-column: 1; grid-row: 1; }
+html[data-layout="studio"] .app-shell.atlas-theme .stitch-global-search { grid-column: 2; grid-row: 1; width: min(100%, 520px); justify-self: center; border-radius: 4px; border: 0; border-bottom: 1px solid var(--st-line-strong); background: transparent; }
+html[data-layout="studio"] .app-shell.atlas-theme .stitch-top-actions { grid-column: 3; grid-row: 1; }
+html[data-layout="studio"] .app-shell.atlas-theme .stitch-primary-nav { grid-column: 1 / -1; grid-row: 2; justify-content: flex-start; gap: 22px; border-top: 1px solid var(--st-line); }
+html[data-layout="studio"] .app-shell.atlas-theme .stitch-primary-nav > button { min-height: 40px; padding: 0 2px; border-radius: 0; border-bottom: 2px solid transparent; background: transparent; box-shadow: none; color: var(--st-muted); font-size: 12px; letter-spacing: .02em; }
+html[data-layout="studio"] .app-shell.atlas-theme .stitch-primary-nav > button.active { color: var(--st-text) !important; background: transparent !important; border-bottom-color: var(--st-primary); box-shadow: none !important; }
+html[data-layout="studio"] .app-shell.atlas-theme .stitch-workspace { max-width: 1760px; margin: 0 auto; padding: 28px 34px 70px; }
+html[data-layout="studio"] .app-shell.atlas-theme .main-pane { max-width: none; }
+html[data-layout="studio"] .app-shell.atlas-theme .main-pane .catalog-scroll { max-width: none; }
+html[data-layout="studio"] .app-shell.atlas-theme .assets-grid { display: grid; grid-template-columns: repeat(12, minmax(0,1fr)); grid-auto-rows: 74px; gap: 14px; }
+html[data-layout="studio"] .app-shell.atlas-theme .asset-card { grid-column: span 4; grid-row: span 4; border: 0; border-radius: 0; background: transparent; box-shadow: none; overflow: visible; }
+html[data-layout="studio"] .app-shell.atlas-theme .asset-card:nth-child(7n + 1) { grid-column: span 7; grid-row: span 7; }
+html[data-layout="studio"] .app-shell.atlas-theme .asset-card:nth-child(7n + 2) { grid-column: span 5; grid-row: span 4; }
+html[data-layout="studio"] .app-shell.atlas-theme .asset-card:nth-child(7n + 3) { grid-column: span 5; grid-row: span 3; }
+html[data-layout="studio"] .app-shell.atlas-theme .asset-card-main { display: flex; flex-direction: column; align-items: stretch; height: 100%; padding: 0; }
+html[data-layout="studio"] .app-shell.atlas-theme .asset-card-image { width: 100%; height: auto; flex: 1 1 auto; min-height: 0; aspect-ratio: auto; border-radius: 3px; background: var(--st-bg-dim); }
+html[data-layout="studio"] .app-shell.atlas-theme .asset-card-image img { object-fit: cover; }
+html[data-layout="studio"] .app-shell.atlas-theme .asset-card-body { padding: 10px 0 0; }
+html[data-layout="studio"] .app-shell.atlas-theme .asset-card-title { font-family: Georgia, "Times New Roman", serif; font-size: 17px; font-weight: 500; letter-spacing: -.015em; }
+html[data-layout="studio"] .app-shell.atlas-theme .asset-card-creator { font-size: 11px; }
+html[data-layout="studio"] .app-shell.atlas-theme .asset-card-meta { margin-top: 5px; }
+html[data-layout="studio"] .app-shell.atlas-theme .asset-favorite { top: 12px; right: 12px; background: rgba(10,12,18,.62); backdrop-filter: blur(8px); }
+html[data-layout="studio"] .app-shell.atlas-theme .booth-product-grid { display: grid; grid-template-columns: repeat(12, minmax(0,1fr)); grid-auto-rows: 78px; gap: 16px; }
+html[data-layout="studio"] .app-shell.atlas-theme .booth-product-card { grid-column: span 3; grid-row: span 4; display: flex; flex-direction: column; padding: 0; border: 0; border-radius: 0; background: transparent; }
+html[data-layout="studio"] .app-shell.atlas-theme .booth-product-card:nth-child(8n + 1) { grid-column: span 6; grid-row: span 7; }
+html[data-layout="studio"] .app-shell.atlas-theme .booth-product-card:nth-child(8n + 2) { grid-column: span 3; grid-row: span 5; }
+html[data-layout="studio"] .app-shell.atlas-theme .booth-product-image-button { width: 100%; height: auto; flex: 1 1 auto; min-height: 0; border-radius: 3px; }
+html[data-layout="studio"] .app-shell.atlas-theme .booth-product-info { padding: 9px 0; }
+html[data-layout="studio"] .app-shell.atlas-theme .booth-product-title { font-family: Georgia, "Times New Roman", serif; font-size: 16px; font-weight: 500; }
+html[data-layout="studio"] .app-shell.atlas-theme .booth-product-detail-backdrop { backdrop-filter: blur(18px); }
+html[data-layout="studio"] .app-shell.atlas-theme .booth-product-detail { border-radius: 3px; }
+@media (max-width: 900px) {
+  html[data-layout="studio"] .app-shell.atlas-theme .assets-grid { grid-template-columns: repeat(6,minmax(0,1fr)); grid-auto-rows: 64px; }
+  html[data-layout="studio"] .app-shell.atlas-theme .asset-card, html[data-layout="studio"] .app-shell.atlas-theme .asset-card:nth-child(n) { grid-column: span 3; grid-row: span 4; }
+  html[data-layout="studio"] .app-shell.atlas-theme .booth-product-grid { grid-template-columns: repeat(6,minmax(0,1fr)); grid-auto-rows: 66px; }
+  html[data-layout="studio"] .app-shell.atlas-theme .booth-product-card, html[data-layout="studio"] .app-shell.atlas-theme .booth-product-card:nth-child(n) { grid-column: span 3; grid-row: span 4; }
+}
+@media (max-width: 640px) {
+  html[data-layout="studio"] .app-shell.atlas-theme .titlebar.stitch-topbar { padding-inline: 12px; grid-template-columns: auto 1fr auto; gap: 0 8px; }
+  html[data-layout="studio"] .app-shell.atlas-theme .stitch-workspace { padding: 16px 12px 76px; }
+  html[data-layout="studio"] .app-shell.atlas-theme .stitch-primary-nav { gap: 12px; overflow-x: auto; }
+  html[data-layout="studio"] .app-shell.atlas-theme .stitch-primary-nav > button span { font-size: 10px; }
+}
+
+/* El inspector existe en el DOM para conservar la selección, pero solo se muestra en Explorador. */
+.app-shell.atlas-theme .asset-explorer-preview,
+.app-shell.atlas-theme .booth-explorer-preview { display: none; }
+html[data-layout="explorador"] .app-shell.atlas-theme .asset-explorer-preview,
+html[data-layout="explorador"] .app-shell.atlas-theme .booth-explorer-preview { display: flex; flex-direction: column; }
+
+/* Update 60: Ajustes por secciones y miniaturas de diseño */
+.app-shell.atlas-theme .main-pane .settings-page { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 16px 24px; align-items: start; align-content: start; max-width: 1100px; margin: 0 auto; }
+.app-shell.atlas-theme .main-pane .settings-page > * { grid-column: 2; margin: 0; }
+.app-shell.atlas-theme .main-pane .settings-page > .settings-nav { grid-column: 1; grid-row: 1 / span 6; position: sticky; top: 0; display: flex; flex-direction: column; gap: 4px; }
+.settings-nav button { padding: 11px 14px; border: 0; border-radius: 10px; background: transparent; color: var(--st-muted); text-align: left; font-size: 14px; font-weight: 600; cursor: pointer; }
+.settings-nav button:hover { background: var(--st-surface-2); color: var(--st-text); }
+.settings-nav button[aria-current] { background: var(--st-primary); color: var(--st-primary-ink); }
+.app-shell.atlas-theme .main-pane .settings-page[data-tab="apariencia"] > section:not(.appearance-settings-card),
+.app-shell.atlas-theme .main-pane .settings-page[data-tab="archivos"] > section:not(.library-storage-manager, .download-destination-card, .backup-card),
+.app-shell.atlas-theme .main-pane .settings-page[data-tab="gemini"] > section:not(.gemini-settings-card),
+.app-shell.atlas-theme .main-pane .settings-page[data-tab="seguridad"] > section:is(.appearance-settings-card, .library-storage-manager, .download-destination-card, .gemini-settings-card, .backup-card) { display: none; }
+.app-shell.atlas-theme .main-pane .settings-page > section { padding: 22px; border-radius: 16px; border: 1px solid var(--st-line); background: var(--st-surface); box-shadow: none; }
+.layout-picker { grid-column: 1 / -1; }
+.layout-options { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; }
+.layout-options button { display: flex; flex-direction: column; gap: 8px; padding: 8px; border: 2px solid var(--st-line); border-radius: 12px; background: transparent; color: var(--st-text); font-size: 12px; font-weight: 600; cursor: pointer; }
+.layout-options button[aria-pressed="true"] { border-color: var(--st-primary); }
+.layout-thumb { display: block; aspect-ratio: 16 / 10; border-radius: 6px; background-color: var(--st-surface-3); background-repeat: no-repeat; --bar: linear-gradient(var(--st-primary), var(--st-primary)); }
+.thumb-classic { background-image: var(--bar); background-size: 90% 14%; background-position: 50% 8%; }
+.thumb-sidebar { background-image: var(--bar); background-size: 26% 100%; background-position: 0 0; }
+.thumb-rail { background-image: var(--bar); background-size: 9% 100%; background-position: 0 0; }
+.thumb-dock { background-image: var(--bar); background-size: 60% 16%; background-position: 50% 92%; }
+.thumb-consola { background-image: var(--bar), var(--bar), var(--bar); background-size: 18% 6%, 26% 55%, 26% 55%; background-position: 10% 10%, 12% 80%, 62% 80%; }
+.thumb-galeria { background-image: var(--bar), var(--bar), var(--bar); background-size: 24% 50%; background-position: 10% 60%, 50% 60%, 90% 60%; }
+@media (max-width: 900px) { .app-shell.atlas-theme .main-pane .settings-page { grid-template-columns: minmax(0, 1fr); } .app-shell.atlas-theme .main-pane .settings-page > * { grid-column: 1; } .app-shell.atlas-theme .main-pane .settings-page > .settings-nav { grid-row: auto; position: static; flex-direction: row; flex-wrap: wrap; } }
+
+/* Update 61: Apariencia en su columna, selección y Ajustes resaltado */
+@media (min-width: 901px) {
+  .app-shell.atlas-theme .main-pane .settings-page > section { grid-column: 2 !important; min-width: 0; }
+  .app-shell.atlas-theme .main-pane .settings-page > .settings-nav { grid-column: 1; grid-row: 1 / span 6; }
+  .app-shell.atlas-theme .main-pane .settings-page { max-width: 1240px; grid-template-columns: 190px minmax(0, 1fr); padding-top: 8px; }
+}
+.app-shell.atlas-theme .theme-option-card.active { border-color: var(--st-primary); background: var(--st-surface-2); box-shadow: 0 0 0 1px var(--st-primary); }
+.app-shell.atlas-theme .stitch-topbar .stitch-settings-btn.active { background: var(--st-primary); color: var(--st-primary-ink); }
